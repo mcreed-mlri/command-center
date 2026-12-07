@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Training Hub design wiki: a page of notes. -->
-  <rect width="512" height="512" rx="96" fill="#2b7f86"/>
-  <path d="M150 96 H306 L372 162 V400 a20 20 0 0 1 -20 20 H160 a20 20 0 0 1 -20 -20 V116 a20 20 0 0 1 20 -20 Z" fill="none" stroke="#ffffff" stroke-width="28" stroke-linejoin="round"/>
-  <path d="M300 100 V168 H368" fill="none" stroke="#ffffff" stroke-width="28" stroke-linejoin="round"/>
-  <path d="M196 236 H316 M196 292 H316 M196 348 H272" stroke="#ffffff" stroke-width="28" stroke-linecap="round"/>
+  <!-- Training Hub design wiki: a vector pen nib (Lucide "pen-tool", MIT) on berry. -->
+  <rect width="512" height="512" rx="96" fill="#b83f74"/>
+  <g transform="translate(64 64) scale(16)" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/>
+    <path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/>
+    <path d="m2.3 2.3 7.286 7.286"/>
+    <circle cx="11" cy="11" r="2"/>
+  </g>
 </svg>
