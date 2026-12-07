@@ -2019,6 +2019,29 @@
     /* Shared by the refresh button and by syncToClock() below. Quiet mode skips
        the spinner and swallows failures: nobody asked for that fetch, so it has
        no business reporting on itself. */
+    /* One retry, after a short pause, for the failures that tend to clear up
+       on their own: a dropped connection (a phone switching networks) or a
+       5xx/429 while Monday is slow. A 4xx like "unknown slug" won't change on
+       a second try, so it fails straight away. */
+    async function fetchTasksJson(url){
+      for (let attempt = 1; ; attempt++) {
+        let res;
+        try {
+          res = await fetch(url, { cache: "no-store" });
+        } catch (err) {
+          if (attempt < 2) { await new Promise(r => setTimeout(r, 1500)); continue; }
+          throw err;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) return data;
+        if (attempt < 2 && (res.status >= 500 || res.status === 429)) {
+          await new Promise(r => setTimeout(r, 1500));
+          continue;
+        }
+        throw new Error(data.error || ("HTTP " + res.status));
+      }
+    }
+
     async function loadFreshTasks(opts){
       const quiet = !!(opts && opts.quiet);
       if (taskRefreshBtn.disabled) return;
@@ -2031,11 +2054,7 @@
            skips the five-minute board cache on the server. Quiet background
            syncs still take the cache -- nobody is waiting on those. */
         const url = "/api/tasks/" + pageSlug + (quiet ? "" : "?fresh=1");
-        const res = await fetch(url, { cache: "no-store" });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(data.error || ("HTTP " + res.status));
-        }
+        const data = await fetchTasksJson(url);
         TASKS.length = 0;
         TASKS.push(...data.tasks);
         snapshotDate = data.snapshotDate || snapshotDate;
@@ -2050,13 +2069,13 @@
         if (!quiet) refreshStatus.textContent = "Tasks refreshed from Monday";
       } catch (err) {
         if (quiet) return;
-        snapNote.textContent = "refresh failed";
-        refreshStatus.textContent = "Couldn't refresh from Monday. Showing the last saved tasks.";
+        snapNote.textContent = "refresh failed · please notify Marlie";
+        refreshStatus.textContent = "Couldn't refresh from Monday. Showing the last saved tasks. Please notify Marlie.";
         taskRefreshBtn.title = String(err.message || err);
         setTimeout(() => {
           paintSnapNote();
           taskRefreshBtn.title = "Refresh from Monday";
-        }, 4000);
+        }, 10000);
       } finally {
         taskRefreshBtn.disabled = false;
         taskRefreshBtn.classList.remove("spinning");
