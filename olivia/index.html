@@ -2071,13 +2071,13 @@
         if (!quiet) refreshStatus.textContent = "Tasks refreshed from Monday";
       } catch (err) {
         if (quiet) return;
-        snapNote.textContent = "refresh failed";
-        refreshStatus.textContent = "Couldn't refresh from Monday. Showing the last saved tasks.";
+        snapNote.textContent = "refresh failed · please notify Marlie";
+        refreshStatus.textContent = "Couldn't refresh from Monday. Showing the last saved tasks. Please notify Marlie.";
         taskRefreshBtn.title = String(err.message || err);
         setTimeout(() => {
           paintSnapNote();
           taskRefreshBtn.title = "Refresh from Monday";
-        }, 4000);
+        }, 10000);
       } finally {
         taskRefreshBtn.disabled = false;
         taskRefreshBtn.classList.remove("spinning");
