@@ -513,7 +513,7 @@ this section wins for focus pages only; the launcher (`index.html`) is unchanged
   No greeting; the date names the context.
 - **Signature: the tear-off date block.** 52px (44px on mobile), 8px radius, day
   figure over a short month, on Focus rows only.
-- **Radii.** Cards, tiles, the toolbar tray and timeline/area cards are 12px. Inner
+- **Radii.** Cards, tiles and timeline/area cards are 12px. Inner
   blocks (date block, area "next" card) 8px. Status labels 4px.
 - **No shadow on in-flow controls.** Filter, view toggle and the theme button are
   flat; only the floating filter menu keeps a shadow (`--shadow-lg`).
@@ -521,8 +521,25 @@ this section wins for focus pages only; the launcher (`index.html`) is unchanged
   except the pin arrow nudge.
 - **Line icons only.** Arrows and chevrons are 1.5-stroke SVGs (`.ic`, 14px), never
   text glyphs (← ↗ › ▸ →).
-- **"New" is a word.** Newly assigned items carry "New" in `--earth-deep`, 12px 500,
-  not a filled badge.
+- **"New" is a word.** Newly assigned items carry "New" in `--brand-deep`, 12px 500,
+  not a filled badge. The recently-assigned block, the "New" word and the timeline's
+  new-for-you dot are brand blue, not earth: earth sits too close to overdue red.
+- **Red is overdue only.** On focus pages nothing but overdue work is red or
+  earth-red. The timeline's Today marker and the Later chart's busiest month are ink.
+- **Quiet status labels.** Status keeps its squared 4px shape but drops the solid
+  Monday fill: a ~16% tint of the status colour (26% for the pale yellow), a 7px
+  square marker in the full colour, ink text. Needs review is violet (`--st-review`,
+  `#7b5cc4`, dark `#b39ae8`), not Monday red. This overrides the Status pill entry
+  above for focus pages.
+- **Tiles only where sections aren't.** The four count tiles show on Timeline and
+  Areas; on Focus they're hidden and the counts sit beside the section headings.
+- **Counts say what they count.** The timeline counts dated milestones only (its
+  legend says so); Areas counts everything and adds "· N undated".
+- **Areas "next" card is neutral** (`--paper-2`, muted eyebrow). Only an overdue
+  lead is tinted.
+- **Flat toolbar.** Filter and the view toggle sit on the page, no tray.
+- **Columns 68/32** with the 300px sidebar floor.
+- **Sync label** is "synced N min ago" when live, "synced Dec 9" from the snapshot.
 - **Spacing on a 4px grid.** Column gap 48, section gap 32, row padding 12/16.
 - **Motion.** One duration (150ms) for colour, background and border transitions.
 
