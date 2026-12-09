@@ -494,6 +494,38 @@ Brightspace's PNG grows to 28px, the D2L circle to 32px — so that every mark r
 the same optical weight regardless of how its source file was cut. That correction,
 per asset, is the level of care this system expects.
 
+## Focus pages (revised 2026-12-09)
+
+The four focus pages (`marlie/` is the template; `scripts/generate-focus-pages.mjs`
+copies it to the others and keeps each page's TASKS block) now diverge from the
+launcher rules above in these ways. Where this section and an earlier rule disagree,
+this section wins for focus pages only; the launcher (`index.html`) is unchanged.
+
+- **No tracked caps.** Every label is sentence case with no letter spacing: section
+  titles ("My pins", "My list"), date-block months ("Dec"), chart and timeline
+  months, menu section labels, form labels. The Tracked-Caps Rule does not apply.
+- **Three weights.** 400, 500, 600. 600 is only for the page name, the stat figures
+  and the date-block day number. Headings and task names are 500; hierarchy comes
+  from size and colour.
+- **One section heading style.** 15px, 500, ink, closed by a 12px gap and a 1px rule.
+  No brand tick before section titles. The Tick Rule does not apply.
+- **Neutral header band.** The header is `--card` with a hairline, not `--hero-bg`.
+  No greeting; the date names the context.
+- **Signature: the tear-off date block.** 52px (44px on mobile), 8px radius, day
+  figure over a short month, on Focus rows only.
+- **Radii.** Cards, tiles, the toolbar tray and timeline/area cards are 12px. Inner
+  blocks (date block, area "next" card) 8px. Status labels 4px.
+- **No shadow on in-flow controls.** Filter, view toggle and the theme button are
+  flat; only the floating filter menu keeps a shadow (`--shadow-lg`).
+- **No hover lift.** Hover is a border or surface change; nothing translates
+  except the pin arrow nudge.
+- **Line icons only.** Arrows and chevrons are 1.5-stroke SVGs (`.ic`, 14px), never
+  text glyphs (← ↗ › ▸ →).
+- **"New" is a word.** Newly assigned items carry "New" in `--earth-deep`, 12px 500,
+  not a filled badge.
+- **Spacing on a 4px grid.** Column gap 48, section gap 32, row padding 12/16.
+- **Motion.** One duration (150ms) for colour, background and border transitions.
+
 ## Do's and Don'ts
 
 ### Do:

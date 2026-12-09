@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * One-off generator: copies marlie/index.html into per-person focus pages.
- * Strips the AI Research Log panel and clears the TASKS block for refresh.
+ * Generator: copies marlie/index.html into per-person focus pages. Re-run it
+ * after changing the template; each page keeps its own TASKS block.
  */
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -38,17 +38,44 @@ function buildPage({ slug, name }) {
     `content="${name}'s personal focus page — Monday tasks and quick links."`
   );
 
-  html = html.replace(
-    /(\/\/ >>> TASKS-START[^\r\n]*\r?\n)[\s\S]*?(\r?\n      \/\/ <<< TASKS-END)/,
-    "$1$2"
-  );
+  /* Marlie maintains the site, so on everyone else's page a failed refresh
+     asks them to tell her. Applied after the name swap above, which would
+     otherwise turn it into "notify Olivia". */
+  const failNote = 'snapNote.textContent = "refresh failed";';
+  const failStatus = `refreshStatus.textContent = "Couldn't refresh from Monday. Showing the last saved tasks.";`;
+  if (!html.includes(failNote) || !html.includes(failStatus)) {
+    throw new Error("refresh-failure strings not found in marlie/index.html");
+  }
+  html = html.replace(failNote, 'snapNote.textContent = "refresh failed · please notify Marlie";');
+  html = html.replace(failStatus,
+    `refreshStatus.textContent = "Couldn't refresh from Monday. Showing the last saved tasks. Please notify Marlie.";`);
+  /* ...and that longer note stays up for 10s instead of 4s. */
+  const holdRe = /(taskRefreshBtn\.title = "Refresh from Monday";\r?\n\s*\}, )4000\);/;
+  if (!holdRe.test(html)) throw new Error("refresh-failure timeout not found in marlie/index.html");
+  html = html.replace(holdRe, "$110000);");
 
   return html;
 }
 
+const TASKS_RE = /(\/\/ >>> TASKS-START[^\r\n]*\r?\n)([\s\S]*?)(\r?\n      \/\/ <<< TASKS-END)/;
+const SNAP_RE = /const SNAPSHOT_DATE = "[\d-]{10}";/;
+
 for (const m of members) {
   const dir = join(ROOT, m.slug);
+  const file = join(dir, "index.html");
+  let html = buildPage(m);
+
+  /* Keep the person's own tasks and snapshot date if the page already exists,
+     so regenerating the template doesn't blank a page until the nightly
+     refresh. A brand-new page starts with an empty TASKS block. */
+  let prev = null;
+  try { prev = readFileSync(file, "utf8"); } catch {}
+  const prevTasks = prev && prev.match(TASKS_RE);
+  const prevSnap = prev && prev.match(SNAP_RE);
+  html = html.replace(TASKS_RE, (_, a, _b, c) => a + (prevTasks ? prevTasks[2] : "") + c);
+  if (prevSnap) html = html.replace(SNAP_RE, prevSnap[0]);
+
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), buildPage(m));
-  console.log(`Wrote ${m.slug}/index.html`);
+  writeFileSync(file, html);
+  console.log(`Wrote ${m.slug}/index.html${prevTasks ? " (kept existing tasks)" : ""}`);
 }
