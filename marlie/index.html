@@ -1036,7 +1036,7 @@
        To shorten a task name or a category label, or to teach it a new
        Monday status, edit the maps at the top of the script instead.
        ===================================================================== */
-    const SNAPSHOT_DATE = "2026-12-18";
+    const SNAPSHOT_DATE = "2026-12-19";
     let snapshotDate = SNAPSHOT_DATE;
     let snapshotLive = false;
     const pageSlug = location.pathname.replace(/^\/|\/$/g, "").split("/")[0] || "marlie";
@@ -1144,6 +1144,10 @@
       { b:"lms", cat:"Platform & Admin", n:"Backup and disaster recovery plan established", s:"work", due:"2027-03-19", id:"12532964553" },
       { b:"lms", cat:"Platform & Admin", n:"Legacy data migration plan (if applicable)", s:"idle", due:"2027-03-19", id:"12532941618" },
       { b:"lms", cat:"Governance & Ops", n:"LMS policies and governance framework established", s:"idle", due:"2027-03-19", id:"12339610428" },
+      { b:"lms", cat:"Training Hub & Integrations", n:"App testing in Apple's TestFlight", s:"idle", due:"2027-03-31", id:"13831834462" },
+      { b:"lms", cat:"Platform & Admin", n:"LMS administrative email systems ready", s:"idle", due:"2027-03-31", id:"12339641264", shared:true },
+      { b:"lms", cat:"Platform & Admin", n:"LMS onboarding and sign-in set-up", s:"idle", due:"2027-03-31", id:"13831814956" },
+      { b:"lms", cat:"Training Hub & Integrations", n:"iOS app sent to Apple for review", s:"idle", due:"2027-04-30", id:"13831833765" },
       { b:"lms", cat:"Governance & Ops", n:"Post-launch maintenance and support ownership plan", s:"idle", due:"2027-06-18", id:"12532957322" },
       { b:"lms", cat:"Governance & Ops", n:"Add troubleshooting steps and escalation contacts", s:"idle", due:null, id:"12413181667", sub:true, p:"Internal LMS team FAQ and admin guide ready", pid:"12412946052", o:"Marlie Creed", me:true },
       { b:"lms", cat:"Training Hub & Integrations", n:"Apply approved colors and visual standards", s:"idle", due:null, id:"12413352446", sub:true, p:"Implement approved branding across LMS systems", pid:"12413336864", o:"Marlie Creed", me:true },
@@ -1203,7 +1207,6 @@
       { b:"lms", cat:"Governance & Ops", n:"Identify where each data field will come from", s:"idle", due:null, id:"12532987581", sub:true, p:"LMS data structure and management process established", pid:"12339690576", o:"Marlie Creed", me:true },
       { b:"lms", cat:"Platform & Admin", n:"Identify where each data field will come from", s:"idle", due:null, id:"12412885851", sub:true, p:"LMS user attributes and data requirements defined", pid:"12412805442", o:"Marlie Creed", me:true },
       { b:"lms", cat:"Training Hub & Integrations", n:"Implement filters, search, and content discovery", s:"idle", due:null, id:"12413734405", sub:true, p:"Training Hub experience developed and launched", pid:"12413599872" },
-      { b:"lms", cat:"Platform & Admin", n:"LMS administrative email systems ready", s:"idle", due:null, id:"12339641264", shared:true },
       { b:"lms", cat:"Governance & Ops", n:"Map programs, courses, offerings, and user attributes", s:"idle", due:null, id:"12413005864", sub:true, p:"LMS data structure and management process established", pid:"12339690576", o:"Marlie Creed", me:true },
       { b:"lms", cat:"Governance & Ops", n:"Publish in a shared team location", s:"idle", due:null, id:"12413182850", sub:true, p:"Internal LMS team FAQ and admin guide ready", pid:"12412946052", o:"Marlie Creed", me:true },
       { b:"lms", cat:"Platform & Admin", n:"Review Brightspace permissions against the proposed roles", s:"idle", due:null, id:"12412908550", sub:true, p:"LMS roles and access model finalized", pid:"12339616960", o:"Marlie Creed", me:true },
@@ -1225,6 +1228,7 @@
       { b:"data", cat:"LMS Evaluation", n:"Define key LMS metrics", s:"work", due:"2027-02-26", id:"12532882959" },
       { b:"data", cat:"LMS Evaluation", n:"Define pilot success criteria", s:"work", due:"2027-02-26", id:"12532854952" },
       { b:"data", cat:"LMS Evaluation", n:"Build end-of-course survey in Brightspace and test export", s:"idle", due:"2027-03-12", id:"12532854487" },
+      { b:"data", cat:"LMS Evaluation", n:"Establish evaluation instruments and data collection (surveys, tools, interviews, etc.)", s:"idle", due:"2027-03-31", id:"13831852554" },
       { b:"data", cat:"LMS Evaluation", n:"Mid-pilot check-in", s:"idle", due:"2027-04-30", id:"12532854980" },
       { b:"data", cat:"LMS Evaluation", n:"Learner satisfaction survey (post-course)", s:"idle", due:"2027-05-28", id:"12532841733" },
       { b:"data", cat:"LMS Evaluation", n:"Completion / drop-off rate tracking", s:"idle", due:"2027-06-04", id:"12532874896" },
@@ -1235,11 +1239,11 @@
       { b:"data", cat:"LMS Evaluation", n:"List candidate metrics by category (completion, engagement, time-on-task, assessment scores, etc.)", s:"idle", due:null, id:"12532861694", sub:true, p:"Define key LMS metrics", pid:"12532882959", o:"Marlie Creed", me:true },
       { b:"data", cat:"LMS Evaluation", n:"Map metrics to stakeholder reporting needs", s:"idle", due:null, id:"12532889854", sub:true, p:"Define key LMS metrics", pid:"12532882959", o:"Marlie Creed", me:true },
       // ---- Comms & Branding ----
-      { b:"comms", cat:"Branding", n:"Launch communications and learner onboarding plan", s:"wait", due:"2026-12-15", id:"12536402970" },
+      { b:"comms", cat:"Branding", n:"Launch communications and learner onboarding plan", s:"wait", due:"2027-02-01", id:"12536402970" },
       // ---- Pre-Trial & Trial Skills ----
-      { b:"trial", cat:"Research & Planning", n:"Question bank db and data dictionary", s:"idle", due:"2026-12-02", id:"13419746848" },
-      { b:"trial", cat:"Phase 1: Trial Process Sequence + Demographic Survey", n:"Set up Looker Studio dashboard for survey results", s:"idle", due:"2026-12-10", id:"13730216229" },
-      { b:"trial", cat:"Research & Planning", n:"CTA Glossary", s:"work", due:"2026-12-18", id:"13419700417" },
+      { b:"trial", cat:"Phase 1: Trial Process Sequence + Demographic Survey", n:"Set up google sheets dashboard for survey results", s:"done", due:"2026-12-10", id:"13730216229" },
+      { b:"trial", cat:"Research & Planning", n:"CTA Glossary", s:"work", due:"2027-01-05", id:"13419700417" },
+      { b:"trial", cat:"Research & Planning", n:"Question bank db and data dictionary", s:"idle", due:"2027-02-02", id:"13419746848" },
       // <<< TASKS-END
     ];
 

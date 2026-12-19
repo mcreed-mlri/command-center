@@ -1036,7 +1036,7 @@
        To shorten a task name or a category label, or to teach it a new
        Monday status, edit the maps at the top of the script instead.
        ===================================================================== */
-    const SNAPSHOT_DATE = "2026-12-18";
+    const SNAPSHOT_DATE = "2026-12-19";
     let snapshotDate = SNAPSHOT_DATE;
     let snapshotLive = false;
     const pageSlug = location.pathname.replace(/^\/|\/$/g, "").split("/")[0] || "olivia";
@@ -1099,6 +1099,7 @@
       { b:"ops", cat:"Admin", n:"Finalize project/product name", s:"work", due:null, id:"12532767607", shared:true },
       // ---- LMS ----
       { b:"lms", cat:"Content & Course Studio", n:"Learner outreach email templates ready", s:"wait", due:"2027-02-19", id:"12339709828", shared:true },
+      { b:"lms", cat:"Platform & Admin", n:"LMS administrative email systems ready", s:"idle", due:"2027-03-31", id:"12339641264", shared:true },
       { b:"lms", cat:"Platform & Admin", n:"Configure the LMS sender or reply-to information", s:"idle", due:null, id:"12413010700", sub:true, p:"LMS administrative email systems ready", pid:"12339641264", o:"Marlie Creed" },
       { b:"lms", cat:"Platform & Admin", n:"Develop system of original and updated modules", s:"idle", due:null, id:"12530495580", shared:true },
       { b:"lms", cat:"Platform & Admin", n:"Document account access and maintenance responsibilities", s:"idle", due:null, id:"12412982208", sub:true, p:"LMS administrative email systems ready", pid:"12339641264", o:"Marlie Creed" },
@@ -1107,7 +1108,6 @@
       { b:"lms", cat:"Content & Course Studio", n:"Draft reminders and incomplete-course messages - if needed", s:"idle", due:null, id:"12413030783", shared:true, sub:true, p:"Learner outreach email templates ready", pid:"12339709828", o:"Marlie Creed, Olivia Carini", me:true },
       { b:"lms", cat:"Content & Course Studio", n:"Identify common learner communication scenarios", s:"idle", due:null, id:"12413051750", shared:true, sub:true, p:"Learner outreach email templates ready", pid:"12339709828", o:"Marlie Creed, Olivia Carini", me:true },
       { b:"lms", cat:"Platform & Admin", n:"Identify the email addresses and inboxes needed", s:"idle", due:null, id:"12412989355", sub:true, p:"LMS administrative email systems ready", pid:"12339641264", o:"Marlie Creed" },
-      { b:"lms", cat:"Platform & Admin", n:"LMS administrative email systems ready", s:"idle", due:null, id:"12339641264", shared:true },
       { b:"lms", cat:"Platform & Admin", n:"Set up administrator and support email accounts", s:"idle", due:null, id:"12412983466", shared:true, sub:true, p:"LMS administrative email systems ready", pid:"12339641264", o:"Marlie Creed, Olivia Carini", me:true },
       { b:"lms", cat:"Content & Course Studio", n:"Test messages before launch", s:"idle", due:null, id:"12413073193", sub:true, p:"Learner outreach email templates ready", pid:"12339709828", o:"Marlie Creed" },
       { b:"lms", cat:"Platform & Admin", n:"Test outgoing and incoming email workflows", s:"idle", due:null, id:"12412959911", sub:true, p:"LMS administrative email systems ready", pid:"12339641264", o:"Marlie Creed" },
