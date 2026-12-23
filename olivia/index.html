@@ -1036,7 +1036,7 @@
        To shorten a task name or a category label, or to teach it a new
        Monday status, edit the maps at the top of the script instead.
        ===================================================================== */
-    const SNAPSHOT_DATE = "2026-12-22";
+    const SNAPSHOT_DATE = "2026-12-23";
     let snapshotDate = SNAPSHOT_DATE;
     let snapshotLive = false;
     const pageSlug = location.pathname.replace(/^\/|\/$/g, "").split("/")[0] || "olivia";
@@ -1094,28 +1094,51 @@
       // ---- Operations ----
       { b:"ops", cat:"Admin", n:"Finalize program name feedback", s:"work", due:"2026-11-11", id:"13479529003", sub:true, p:"Finalize project/product name", pid:"12532767607" },
       { b:"ops", cat:"AI", n:"Internal AI Policy for Training Unit", s:"work", due:"2027-01-15", id:"12478393181", shared:true },
+      { b:"ops", cat:"Admin", n:"Finalize project/product name", s:"work", due:"2027-01-18", id:"12532767607", shared:true },
+      { b:"ops", cat:"Pilot & Launch", n:"Pilot planning", s:"idle", due:"2027-01-22", id:"13856969979", shared:true },
+      { b:"ops", cat:"Pilot & Launch", n:"Enrollment ready", s:"idle", due:"2027-08-31", id:"13856970304", shared:true },
       { b:"ops", cat:"Admin", n:"Finalize approved branding (logo, colors, visual standards)", s:"wait", due:null, id:"12532767608", shared:true },
-      { b:"ops", cat:"Admin", n:"Finalize project/product name", s:"work", due:null, id:"12532767607", shared:true },
       // ---- LMS ----
       { b:"lms", cat:"Content & Course Studio", n:"Learner outreach email templates ready", s:"wait", due:"2027-02-19", id:"12339709828", shared:true },
-      { b:"lms", cat:"Platform & Admin", n:"LMS administrative email systems ready", s:"idle", due:"2027-03-31", id:"12339641264", shared:true },
-      { b:"lms", cat:"Platform & Admin", n:"Configure the LMS sender or reply-to information", s:"idle", due:null, id:"12413010700", sub:true, p:"LMS administrative email systems ready", pid:"12339641264", o:"Marlie Creed" },
-      { b:"lms", cat:"Platform & Admin", n:"Develop system of original and updated modules", s:"idle", due:null, id:"12530495580", shared:true },
-      { b:"lms", cat:"Platform & Admin", n:"Document account access and maintenance responsibilities", s:"idle", due:null, id:"12412982208", sub:true, p:"LMS administrative email systems ready", pid:"12339641264", o:"Marlie Creed" },
+      { b:"lms", cat:"Platform and Administration", n:"LMS administrative email systems ready", s:"idle", due:"2027-03-31", id:"12339641264", shared:true },
+      { b:"lms", cat:"Platform and Administration", n:"Configure the LMS sender or reply-to information", s:"idle", due:null, id:"12413010700", sub:true, p:"LMS administrative email systems ready", pid:"12339641264", o:"Marlie Creed" },
+      { b:"lms", cat:"Platform and Administration", n:"Develop system of original and updated modules", s:"idle", due:null, id:"12530495580", shared:true },
+      { b:"lms", cat:"Platform and Administration", n:"Document account access and maintenance responsibilities", s:"idle", due:null, id:"12412982208", sub:true, p:"LMS administrative email systems ready", pid:"12339641264", o:"Marlie Creed" },
       { b:"lms", cat:"Content & Course Studio", n:"Draft completion and follow-up messages", s:"idle", due:null, id:"12413071032", shared:true, sub:true, p:"Learner outreach email templates ready", pid:"12339709828", o:"Marlie Creed, Olivia Carini", me:true },
       { b:"lms", cat:"Content & Course Studio", n:"Draft enrollment and welcome messages", s:"idle", due:null, id:"12413072764", shared:true, sub:true, p:"Learner outreach email templates ready", pid:"12339709828", o:"Marlie Creed, Olivia Carini", me:true },
       { b:"lms", cat:"Content & Course Studio", n:"Draft reminders and incomplete-course messages - if needed", s:"idle", due:null, id:"12413030783", shared:true, sub:true, p:"Learner outreach email templates ready", pid:"12339709828", o:"Marlie Creed, Olivia Carini", me:true },
       { b:"lms", cat:"Content & Course Studio", n:"Identify common learner communication scenarios", s:"idle", due:null, id:"12413051750", shared:true, sub:true, p:"Learner outreach email templates ready", pid:"12339709828", o:"Marlie Creed, Olivia Carini", me:true },
-      { b:"lms", cat:"Platform & Admin", n:"Identify the email addresses and inboxes needed", s:"idle", due:null, id:"12412989355", sub:true, p:"LMS administrative email systems ready", pid:"12339641264", o:"Marlie Creed" },
-      { b:"lms", cat:"Platform & Admin", n:"Set up administrator and support email accounts", s:"idle", due:null, id:"12412983466", shared:true, sub:true, p:"LMS administrative email systems ready", pid:"12339641264", o:"Marlie Creed, Olivia Carini", me:true },
+      { b:"lms", cat:"Platform and Administration", n:"Identify the email addresses and inboxes needed", s:"idle", due:null, id:"12412989355", sub:true, p:"LMS administrative email systems ready", pid:"12339641264", o:"Marlie Creed" },
+      { b:"lms", cat:"Platform and Administration", n:"Set up administrator and support email accounts", s:"idle", due:null, id:"12412983466", shared:true, sub:true, p:"LMS administrative email systems ready", pid:"12339641264", o:"Marlie Creed, Olivia Carini", me:true },
       { b:"lms", cat:"Content & Course Studio", n:"Test messages before launch", s:"idle", due:null, id:"12413073193", sub:true, p:"Learner outreach email templates ready", pid:"12339709828", o:"Marlie Creed" },
-      { b:"lms", cat:"Platform & Admin", n:"Test outgoing and incoming email workflows", s:"idle", due:null, id:"12412959911", sub:true, p:"LMS administrative email systems ready", pid:"12339641264", o:"Marlie Creed" },
+      { b:"lms", cat:"Platform and Administration", n:"Test outgoing and incoming email workflows", s:"idle", due:null, id:"12412959911", sub:true, p:"LMS administrative email systems ready", pid:"12339641264", o:"Marlie Creed" },
       // ---- Content Design ----
       { b:"content", cat:"Research", n:"Write CIT Survey Research Memo Draft", s:"done", due:"2026-10-27", id:"13314610658" },
+      { b:"content", cat:"Curriculum", n:"Gather & implement pilot feedback (May)", s:"idle", due:"2027-05-28", id:"13856951218", shared:true },
+      { b:"content", cat:"Curriculum", n:"Gather & implement pilot feedback (June)", s:"idle", due:"2027-06-30", id:"13856991956", shared:true },
+      { b:"content", cat:"Curriculum", n:"Gather & implement pilot feedback (July)", s:"idle", due:"2027-07-30", id:"13856951088", shared:true },
       { b:"content", cat:"Research", n:"Add comments to document", s:"idle", due:null, id:"13347415195", sub:true, p:"Write CIT Survey Research Memo Draft", pid:"13314610658", o:"Carolina Silva Portero" },
+      // ---- Comms & Branding ----
+      { b:"comms", cat:"Branding", n:"Launch website (basic)", s:"idle", due:"2027-01-29", id:"13856963057" },
+      { b:"comms", cat:"Branding", n:"Develop brand materials", s:"idle", due:"2027-04-30", id:"13856970084" },
+      { b:"comms", cat:"Branding", n:"Update/expand website", s:"idle", due:"2027-04-30", id:"13856975697" },
+      { b:"comms", cat:"Branding", n:"Announce launch (social media + press release)", s:"idle", due:"2027-09-30", id:"13856975696" },
+      { b:"comms", cat:"Branding", n:"Domain, center name email", s:"idle", due:null, id:"13856968901", sub:true, p:"Launch website (basic)", pid:"13856963057" },
+      { b:"comms", cat:"Branding", n:"Mission, Vision, About, Methods", s:"idle", due:null, id:"13856970013", sub:true, p:"Launch website (basic)", pid:"13856963057" },
       // ---- Pre-Trial & Trial Skills ----
-      { b:"trial", cat:"Phase 1: Trial Process Sequence + Demographic Survey", n:"Creating survey in google forms", s:"done", due:"2026-11-17", id:"13420050681" },
-      { b:"trial", cat:"Phase 1: Trial Process Sequence + Demographic Survey", n:"Send out Dem survey", s:"done", due:"2026-12-14", id:"13420124302", shared:true },
+      { b:"trial", cat:"Phase 1: Trial Process Sequence + Survey 1", n:"Creating survey in google forms", s:"done", due:"2026-11-17", id:"13420050681" },
+      { b:"trial", cat:"Phase 1: Trial Process Sequence + Survey 1", n:"Send out Survey 1", s:"done", due:"2026-12-14", id:"13420124302", shared:true },
+      { b:"trial", cat:"Phase 2:  Trial Process Substeps + Flowchart", n:"Send out Survey 2 (skill analysis)", s:"idle", due:"2027-01-12", id:"13856950142", shared:true },
+      { b:"trial", cat:"Phase 1: Trial Process Sequence + Survey 1", n:"Survey 1 complete (background/demog.)", s:"work", due:"2027-01-29", id:"13856974545", shared:true },
+      { b:"trial", cat:"Phase 2:  Trial Process Substeps + Flowchart", n:"Survey 2: Breaking down phases", s:"idle", due:"2027-02-10", id:"13419674169", shared:true },
+      { b:"trial", cat:"Phase 3: Workshops - Semi-structured interviews", n:"Prep for workshops (February)", s:"idle", due:"2027-02-12", id:"13856974771", shared:true },
+      { b:"trial", cat:"Phase 3: Workshops - Semi-structured interviews", n:"Prep for workshops (March)", s:"idle", due:"2027-03-12", id:"13856974333", shared:true },
+      { b:"trial", cat:"Phase 3: Workshops - Semi-structured interviews", n:"Prep for workshops (April)", s:"idle", due:"2027-04-09", id:"13856975202", shared:true },
+      { b:"trial", cat:"Phase 3: Workshops - Semi-structured interviews", n:"Discussion/facilitation structure", s:"idle", due:null, id:"13856972426", sub:true, p:"Prep for workshops (February)", pid:"13856974771", o:"Olivia Carini", me:true },
+      { b:"trial", cat:"Phase 3: Workshops - Semi-structured interviews", n:"Logistics", s:"idle", due:null, id:"13856956724", sub:true, p:"Prep for workshops (February)", pid:"13856974771", o:"Olivia Carini", me:true },
+      { b:"trial", cat:"Phase 3: Workshops - Semi-structured interviews", n:"Meeting reminders", s:"idle", due:null, id:"13856960604", sub:true, p:"Prep for workshops (February)", pid:"13856974771", o:"Olivia Carini", me:true },
+      { b:"trial", cat:"Phase 3: Workshops - Semi-structured interviews", n:"Prep discussion materials", s:"idle", due:null, id:"13856960330", sub:true, p:"Prep for workshops (February)", pid:"13856974771", o:"Olivia Carini", me:true },
+      { b:"trial", cat:"Phase 3: Workshops - Semi-structured interviews", n:"Skill assignment emails", s:"idle", due:null, id:"13856957192", sub:true, p:"Prep for workshops (February)", pid:"13856974771", o:"Olivia Carini", me:true },
       // <<< TASKS-END
     ];
 
